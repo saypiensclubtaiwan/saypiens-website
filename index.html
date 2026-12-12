@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<script>
+try{if(localStorage.getItem("sp-mode")==="dark")document.documentElement.dataset.mode="dark"}catch(e){}
+try{var L=localStorage.getItem("sp-lang")||((navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"en");document.documentElement.dataset.lang=L;document.documentElement.lang=L==="zh"?"zh-Hant":"en"}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saypiens Speech Club</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta name="description" content="Saypiens is a monthly, peer-led teen speech club in Taiwan for ages 12–18.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clean, quietly confident — a well-made club site, bilingual by choice
+   IDEA: one slim navy bar; each part of the club gets its own view
+   PICTURE: the microphone hero photo; navy bar and footer frame white pages
+   COLOUR and TYPE: white, navy #19233b, ink black pills; Iansui with Baloo 2 wordmark
+   LAYOUT: one-row header, hash views, airy bands, two-language toggle */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0f1020);--alt:light-dark(#ffffff,#0f1020);--ink:light-dark(#10121f,#eeeefa);--soft:light-dark(#5d6075,#a9abc4);--acc:light-dark(#19233b,#a9a5ff);--line:light-dark(#efeef6,#2a2b45);--pill:light-dark(#10121f,#eeeefa);--pillInk:light-dark(#ffffff,#10121f);--grey:light-dark(#f2f1f8,#24253d);--navy:#19233b}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+:root[data-mode=dark]{color-scheme:dark}
+html[data-lang=en] [data-l=zh],html[data-lang=zh] [data-l=en]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Iansui,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;letter-spacing:0;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:.4em}h3{font-size:21px;font-weight:400}
+.band{padding:clamp(64px,8vw,112px) max(5vw,16px)}.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.lead{font-size:17px;max-width:44em;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;font:600 15px Iansui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.dark{background:var(--pill);color:var(--pillInk)}.light{background:var(--grey);color:var(--ink)}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:80px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.nav{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:10px;max-width:1260px;margin:0 auto;padding:10px max(4vw,14px);min-height:66px}
+.logo{font-family:"Baloo 2",Iansui,sans-serif;font-weight:800;font-size:30px;line-height:1;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:10px;margin-right:auto}
+.logo img{width:42px;height:42px;border-radius:50%;flex:none}
+.links{display:flex;gap:2px}
+.links a{color:#fff;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.links a:hover{background:rgba(255,255,255,.1)}.links a[aria-current=page]{box-shadow:inset 0 -2px 0 #fff;border-radius:0}
+.soc{display:inline-grid;place-items:center;width:34px;height:34px;color:#fff;text-decoration:none}
+.soc img{width:20px;height:20px;display:none}.soc.has-icon img{display:block}.soc.has-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.soc span{font-size:13px}
+.langs{display:inline-flex;border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:2px}
+.langs button{font:600 13px Iansui,sans-serif;color:#fff;background:none;border:0;border-radius:999px;padding:6px 11px;cursor:pointer;min-height:32px}
+.langs button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.menuBtn{font:600 14px Iansui,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:0 16px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.menuBtn svg{width:16px;height:16px}
+.drawer{display:none;border-top:1px solid #2c3858;padding:8px max(4vw,14px) 20px;max-width:1260px;margin:0 auto}
+.drawer.open{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
+.drawer h4{margin:12px 0 4px;font-size:12px;font-weight:600;color:#b9c1dc;letter-spacing:.02em}
+.drawer a{display:block;color:#fff;text-decoration:none;padding:9px 0;font-size:15px;border-bottom:1px solid #2c3858}
+.drawer .soclist{display:flex;gap:6px;margin-top:6px}
+.mode{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font:600 14px Iansui,sans-serif;color:#fff;background:none;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:0 14px;min-height:38px;cursor:pointer}
+.mode svg{width:16px;height:16px}.mode .moon{display:none}:root[data-mode=dark] .mode .sun{display:none}:root[data-mode=dark] .mode .moon{display:block}
+.topsoc{display:flex}
+@media(max-width:980px){.links,.topsoc{display:none}}
+@media(max-width:700px){.drawer.open{grid-template-columns:1fr}}
+@media(max-width:420px){.logo{font-size:24px;gap:8px}.logo img{width:36px;height:36px}.menuBtn{padding:0 12px}.menuBtn .mtxt{display:none}.langs button{padding:6px 9px}}
+</style>
+<header class="nav">
+ <div class="bar">
+  <a class="logo" href="#home" aria-label="Saypiens home"><img src="images/logo.png" alt="" width="42" height="42"><span>saypiens</span></a>
+  <nav class="links" id="links" aria-label="Main"></nav>
+  <div class="topsoc" data-soc></div>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-setlang="en">EN</button><button type="button" data-setlang="zh">繁中</button></div>
+  <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="mtxt"><span data-l="en">Menu</span><span data-l="zh">選單</span></span></button>
+ </div>
+ <div class="drawer" id="drawer">
+  <div><h4><span data-l="en">Pages</span><span data-l="zh">頁面</span></h4><div id="drawerLinks"></div></div>
+  <div><h4><span data-l="en">Help</span><span data-l="zh">協助</span></h4>
+   <a href="#faq"><span data-l="en">FAQ</span><span data-l="zh">常見問題</span></a>
+   <a href="#ask"><span data-l="en">Ask a question</span><span data-l="zh">提問</span></a>
+   <a href="#contact"><span data-l="en">Contact</span><span data-l="zh">聯絡我們</span></a>
+  </div>
+  <div><h4><span data-l="en">Follow us</span><span data-l="zh">追蹤我們</span></h4><div class="soclist" data-soc></div>
+   <button class="mode" type="button" data-mode><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span data-l="en">Light / dark</span><span data-l="zh">淺色／深色</span></button>
+  </div>
+ </div>
+</header>
+
+<main>
+<!-- ======================= HOME ======================= -->
+<div class="view" id="v-home">
+<style>
+.hero{padding:clamp(18px,3vw,40px) max(3vw,12px)}
+.heroin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px)}
+.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.05}
+.hero p{font-size:17px;max-width:32em}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.fig{position:relative;min-height:360px;border-radius:24px;overflow:hidden}.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.strip{display:flex;justify-content:space-around;gap:24px;flex-wrap:wrap;padding:32px max(5vw,16px);border-bottom:1px solid var(--line);max-width:1240px;margin:0 auto}
+.strip div{text-align:center}.strip b{display:block;font-size:20px;font-weight:600;white-space:nowrap}.strip span{font-size:13px;color:var(--soft)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.path{display:block;border:1px solid var(--line);border-radius:22px;padding:26px;color:var(--ink);text-decoration:none}
+.path:hover{border-color:var(--acc)}
+.path b{display:block;font-size:20px;font-weight:400;margin-bottom:6px}.path>span{color:var(--soft);font-size:15px}.path i{display:block;margin-top:14px;font-style:normal;font-weight:600;color:var(--acc)}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:24px 28px}
+.cal{width:84px;border-radius:16px;overflow:hidden;text-align:center;border:1px solid var(--line)}
+.cal small{display:block;background:var(--navy);color:#fff;font-size:13px;padding:4px 0}.cal b{display:block;font-size:34px;font-weight:600;line-height:1.4}
+.next h3{margin:0 0 4px}.next p{margin:0;color:var(--soft)}
+@media(max-width:820px){.heroin{grid-template-columns:1fr}.fig{min-height:230px}.paths{grid-template-columns:1fr}.next{grid-template-columns:auto minmax(0,1fr)}.next .btn{grid-column:1/-1;justify-self:start}}
+</style>
+<section class="hero">
+ <div class="heroin">
+  <div>
+   <h1><span data-l="en">Young minds.<br>Peer-led.</span><span data-l="zh">年輕思維・<br>同儕共學。</span></h1>
+   <p data-l="en">A monthly teen speech club in Taiwan where students from any school learn to tell great stories, think on their feet, and speak with real confidence.</p>
+   <p data-l="zh">每月聚會、完全由青少年經營的演講社團。12–18 歲、來自任何學校的學生，在這裡學會說好故事、臨場應變，並自信地表達自己。</p>
+   <div class="row"><a class="btn dark" href="#join"><span data-l="en">Join Saypiens</span><span data-l="zh">加入 Saypiens</span></a><a class="btn light" href="#about"><span data-l="en">About Saypiens</span><span data-l="zh">認識 Saypiens</span></a></div>
+  </div>
+  <div class="fig"><img src="images/hero.jpg" alt="A hand holding a microphone in front of an audience" width="1800" height="716"></div>
+ </div>
+</section>
+<div class="strip">
+ <div><b data-l="en">Ages 12–18</b><b data-l="zh">12–18 歲</b><span data-l="en">Any school</span><span data-l="zh">任何學校</span></div>
+ <div><b data-l="en">Monthly</b><b data-l="zh">每月一次</b><span data-l="en">Sunday 1:30–3:00 pm</span><span data-l="zh">週日下午 1:30–3:00</span></div>
+ <div><b data-l="en">Teen-run</b><b data-l="zh">青少年自主經營</b><span data-l="en">Students lead everything</span><span data-l="zh">一切由學生負責</span></div>
+ <div><b data-l="en">Est. 2027</b><b data-l="zh">2027 創立</b><span data-l="en">Taiwan</span><span data-l="zh">台灣</span></div>
+</div>
+<section class="band"><div class="wrap">
+  <h2><span data-l="en">Next meeting</span><span data-l="zh">下一次聚會</span></h2>
+  <div id="nextCard"></div>
+  <h2 style="margin-top:72px"><span data-l="en">Find your way in</span><span data-l="zh">從這裡開始</span></h2>
+  <div class="paths">
+   <a class="path" href="#join"><b><span data-l="en">Teens &amp; parents</span><span data-l="zh">學生與家長</span></b><span data-l="en">How to join, what a meeting looks like, and answers to common questions.</span><span data-l="zh">如何加入、聚會的樣子，以及常見問題的解答。</span><i><span data-l="en">Events &amp; Join →</span><span data-l="zh">活動與報名 →</span></i></a>
+   <a class="path" href="#partner"><b><span data-l="en">Community partners</span><span data-l="zh">社區合作夥伴</span></b><span data-l="en">Schools, venues, and organizations: what we offer and how you can help.</span><span data-l="zh">學校、場地與機構：我們能提供什麼，以及您可以如何協助。</span><i><span data-l="en">Partner with us →</span><span data-l="zh">與我們合作 →</span></i></a>
+   <a class="path" href="#about"><b><span data-l="en">Our story &amp; model</span><span data-l="zh">我們的故事與模式</span></b><span data-l="en">Why students started Saypiens, how meetings run, and what members learn.</span><span data-l="zh">學生為什麼創立 Saypiens、聚會如何進行，以及成員能學到什麼。</span><i><span data-l="en">About Saypiens →</span><span data-l="zh">認識 Saypiens →</span></i></a>
+  </div>
+</div></section>
+<section class="band alt" id="team"><div class="wrap">
+ <div class="two">
+  <div>
+   <h2><span data-l="en">Completely teen-run</span><span data-l="zh">完全由青少年經營</span></h2>
+   <p data-l="en">There are no adult instructors at the front of the room. Students lead the club, plan the meetings, and keep everything running.</p>
+   <p data-l="zh">台前沒有大人老師。從社團經營、會議規劃到日常運作，全部由學生自己負責。</p>
+   <a class="btn dark" href="#about" style="margin-top:10px"><span data-l="en">Learn more about us →</span><span data-l="zh">更認識我們 →</span></a>
+  </div>
+  <div class="ph" data-en="Group photo of all members" data-zh="全體成員大合照"></div>
+ </div>
+</div></section>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<div class="view" id="v-about">
+<style>
+.ahero{padding:clamp(48px,6vw,88px) max(5vw,16px) clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.ahero h1{font-size:clamp(38px,5.4vw,60px);margin:0 0 .3em}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.jump a{font-size:14px;padding:8px 16px;border-radius:999px;background:var(--grey);color:var(--ink);text-decoration:none}.jump a:hover{background:var(--pill);color:var(--pillInk)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.ph{border:1.5px dashed light-dark(#d6d3f2,#3d3a72);border-radius:20px;background:var(--bg);display:grid;place-items:center;text-align:center;padding:18px;min-height:220px}
+.ph svg{width:28px;height:28px;color:var(--acc)}
+.ph b{display:block;font-size:12px;font-weight:700;color:var(--acc);margin:6px 0 2px;letter-spacing:.04em}.ph span{display:block;font-size:15px;font-weight:600}
+.ph.has-img{padding:0;border:0;overflow:hidden}.ph.has-img img{width:100%;height:100%;object-fit:cover}
+.name{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:36px}
+.name div{border-top:1px solid var(--line);padding-top:22px}
+.name b{display:block;font-size:28px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg)}
+.card h3{font-size:19px;margin-bottom:.35em}.card p{margin:0;font-size:15px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.role{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.role h3{font-size:17px;margin-bottom:.25em}.role p{margin:0;font-size:14px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:24px}
+.stat b{display:block;font-size:clamp(34px,4vw,46px);font-weight:600;line-height:1;color:var(--acc)}.stat span{display:block;margin-top:10px;font-size:15px}
+@media(max-width:820px){.two,.name,.cards3,.stats{grid-template-columns:1fr}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="ahero"><div class="wrap">
+  <h1><span data-l="en">About Saypiens</span><span data-l="zh">認識 Saypiens</span></h1>
+  <p class="lead" data-l="en">Why we started, what our name means, how a meeting works, and what members learn, for students, parents, and educators.</p>
+  <p class="lead" data-l="zh">我們為什麼創立、名字的意義、聚會如何進行，以及成員能學到什麼。寫給學生、家長與教育工作者。</p>
+  <nav class="jump" aria-label="On this page">
+   <a href="#parents"><span data-l="en">Our story</span><span data-l="zh">創立理念</span></a>
+   <a href="#name"><span data-l="en">Our name</span><span data-l="zh">名字的意義</span></a>
+   <a href="#build"><span data-l="en">What we build</span><span data-l="zh">培養的能力</span></a>
+   <a href="#meetings"><span data-l="en">Meetings</span><span data-l="zh">聚會</span></a>
+   <a href="#impact"><span data-l="en">Our impact</span><span data-l="zh">成果</span></a>
+  </nav>
+</div></section>
+<section class="band" id="parents"><div class="wrap two">
+  <div>
+    <h2><span data-l="en">Why Saypiens exists</span><span data-l="zh">為什麼有 Saypiens</span></h2>
+    <p data-l="en">Great communication shouldn't depend on which school you attend. In Taiwan, structured youth speaking clubs have mostly lived inside international schools, leaving many thoughtful, creative local teens with few places to practice outside high-pressure classroom presentations.</p>
+    <p data-l="zh">好的表達能力，不應該取決於你就讀哪一所學校。在台灣，有組織的青少年演講社團大多只存在於國際學校，許多有想法、有創意的一般學校學生，除了壓力很大的課堂報告之外，幾乎沒有地方可以練習。</p>
+    <p data-l="en">Saypiens (Say + Sapiens) was started by students to close that gap. Every 12-to-18-year-old deserves a welcoming stage to explore ideas, craft stories, and hear their own voice clearly.</p>
+    <p data-l="zh">Saypiens（Say + Sapiens）由學生發起，就是為了填補這個缺口。我們相信每一位 12–18 歲的青少年，都值得擁有一個友善的舞台，去探索想法、說好故事，並清楚聽見自己的聲音。</p>
+  </div>
+  <div class="ph" style="min-height:260px" data-en="Wide shot of a meeting in action" data-zh="聚會進行中的全景照"></div>
+</div></section>
+<section class="band alt" id="name"><div class="wrap">
+  <h2><span data-l="en">Why “Saypiens”?</span><span data-l="zh">為什麼叫「Saypiens」？</span></h2>
+  <p class="lead" data-l="en">Our name carries three ideas about who we want to be.</p>
+  <p class="lead" data-l="zh">我們的名字有三層意義。</p>
+  <div class="name">
+    <div><b>Say</b><p data-l="en">We're a speech club. Every meeting is about speaking up and being heard.</p><p data-l="zh">我們是演講社，每次聚會都在練習開口、被聽見。</p></div>
+    <div><b>Sapiens</b><p data-l="en">In Latin, <i>sapiens</i> means wise. We want substance and purpose behind every word we say.</p><p data-l="zh">拉丁文 sapiens 意為「有智慧的」。我們希望說出的每句話都有內容、有目的。</p></div>
+    <div><b><span data-l="en">Evolution</span><span data-l="zh">演化</span></b><p data-l="en">Homo sapiens evolved, and so do we: every meeting is a chance to grow a little more.</p><p data-l="zh">就像人類不斷演化，我們也在每一次聚會中持續進步。</p></div>
+  </div>
+</div></section>
+<section class="band" id="build"><div class="wrap">
+  <h2><span data-l="en">What we build</span><span data-l="zh">培養的能力</span></h2>
+  <p class="lead" data-l="en">Saypiens develops members' organizational, speech, and communication skills — on stage and behind the scenes.</p>
+  <p class="lead" data-l="zh">Saypiens 培養成員的組織力、演講力與溝通力，不論是在台上還是在幕後。</p>
+  <div class="cards3">
+    <div class="card"><h3><span data-l="en">Speaking</span><span data-l="zh">演講</span></h3><p data-l="en">Prepared speeches and impromptu speaking help members organize their ideas and say them clearly.</p><p data-l="zh">透過備稿演講與即席演講，學會整理想法、清楚表達。</p></div>
+    <div class="card"><h3><span data-l="en">Listening &amp; feedback</span><span data-l="zh">傾聽與回饋</span></h3><p data-l="en">Every speech gets an evaluation, so members learn to give, and receive, specific and kind feedback.</p><p data-l="zh">每段演講都有講評，學會給予、也學會接受具體又友善的回饋。</p></div>
+    <div class="card"><h3><span data-l="en">Leading</span><span data-l="zh">領導</span></h3><p data-l="en">There are no adult instructors. Members take turns running meetings, and student officers handle planning, communications, materials, and grant applications.</p><p data-l="zh">沒有大人老師。成員輪流主持會議，學生幹部負責規劃、對外聯絡、教材與經費申請。</p></div>
+  </div>
+</div></section>
+<section class="band alt" id="meetings"><div class="wrap">
+  <h2><span data-l="en">How a meeting works</span><span data-l="zh">聚會如何進行</span></h2>
+  <p class="lead" data-l="en">Once a month, members take on real roles and run the whole meeting themselves. Everyone speaks, everyone gives feedback, and everyone leaves a little braver.</p>
+  <p class="lead" data-l="zh">每個月聚會一次，由成員分工擔任各種角色，整場會議都由學生自己主持。每個人都會上台、都會給回饋，也都會比上次更勇敢一點。</p>
+  <div class="ph" style="margin:28px 0 40px;min-height:240px" data-en="A speaker at the front of the room" data-zh="講者在台前演講"></div>
+  <h3 id="roles"><span data-l="en">Meeting roles</span><span data-l="zh">會議角色</span></h3>
+  <div class="roles" id="roleList"></div>
+</div></section>
+<section class="band" id="impact"><div class="wrap">
+  <h2><span data-l="en">Our impact</span><span data-l="zh">我們的成果</span></h2>
+  <p class="lead" data-l="en">We track our progress from our first meeting in January 2027.</p>
+  <p class="lead" data-l="zh">從 2027 年 1 月第一次聚會開始，我們會持續記錄社團的成果。</p>
+  <div class="stats" id="stats"></div>
+</div></section>
+</div>
+
+<!-- ======================= EVENTS & JOIN ======================= -->
+<div class="view" id="v-events">
+<style>
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:24px}
+.evc{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg)}
+.evc .ph{border:0;border-radius:0;min-height:170px;background:linear-gradient(120deg,light-dark(#dcd9fb,#2a2860),light-dark(#f3eef6,#1c1b35))}
+.evc .bd{padding:20px 22px}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);margin-bottom:8px}
+.meta i{font-style:normal;background:var(--grey);color:var(--ink);font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.evc h3{font-size:19px;margin-bottom:.4em}.evc p{margin:0;font-size:15px}
+.empty{border:1.5px dashed var(--line);border-radius:22px;padding:24px;color:var(--soft);display:grid;place-items:center;text-align:center;min-height:200px}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.filt button{font:600 14px Iansui,sans-serif;min-height:40px;padding:0 18px;border-radius:999px;border:0;background:var(--grey);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--pill);color:var(--pillInk)}
+.join2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px}
+.steps{list-style:none;padding:0;margin:24px 0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--grey);color:var(--acc);font-weight:700;display:grid;place-items:center}
+.box{border:1px solid var(--line);border-radius:22px;padding:28px;background:var(--bg)}
+.msg{font-size:14px;margin-top:10px;min-height:1.4em;color:var(--soft)}
+details{border-bottom:1px solid var(--line);padding:0 4px}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:20px 0}
+details p{margin:0 0 20px}
+.route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.route a{display:block;border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--ink);text-decoration:none}
+.route a:hover{border-color:var(--acc)}.route b{display:block;font-weight:600}.route a>span{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.join2,.route{grid-template-columns:1fr}}
+</style>
+<section class="band" id="events"><div class="wrap">
+  <h1 style="font-size:clamp(36px,5vw,56px)"><span data-l="en">Events &amp; Join</span><span data-l="zh">活動與報名</span></h1>
+  <p class="lead" data-l="en">Upcoming meetings and recaps of what we've done together.</p>
+  <p class="lead" data-l="zh">即將舉行的聚會，以及我們一起完成的活動回顧。</p>
+  <div class="filt" id="filt">
+    <button type="button" data-f="all" aria-pressed="true"><span data-l="en">All</span><span data-l="zh">全部</span></button>
+    <button type="button" data-f="up" aria-pressed="false"><span data-l="en">Upcoming</span><span data-l="zh">即將舉行</span></button>
+    <button type="button" data-f="past" aria-pressed="false"><span data-l="en">Recent</span><span data-l="zh">活動回顧</span></button>
+  </div>
+  <div class="evs" id="evList"></div>
+</div></section>
+<section class="band alt" id="join"><div class="wrap join2">
+  <div>
+    <h2><span data-l="en">Join Saypiens</span><span data-l="zh">加入 Saypiens</span></h2>
+    <p data-l="en">We welcome teens aged 12–18 from any school who are fluent in both Mandarin and English and want to speak with more confidence.</p>
+    <p data-l="zh">歡迎任何學校、12–18 歲、能流利使用中文與英文，並想更有自信地開口說話的青少年加入。</p>
+    <ol class="steps">
+      <li><span data-l="en">Sign up with your Gmail</span><span data-l="zh">用 Gmail 填寫報名表</span></li>
+      <li><span data-l="en">Get a welcome message</span><span data-l="zh">收到歡迎訊息與聚會資訊</span></li>
+      <li><span data-l="en">Come to your first meeting</span><span data-l="zh">參加第一次聚會</span></li>
+    </ol>
+    <a class="btn dark" id="signupBtn" href="#join"><span data-l="en">Sign-up form</span><span data-l="zh">報名表</span></a>
+    <div class="msg" id="signupMsg" role="status"></div>
+  </div>
+  <div>
+   <div class="ph" style="margin-bottom:18px;min-height:200px" data-en="Members welcoming a newcomer" data-zh="成員歡迎新朋友"></div>
+   <div class="box" id="updates">
+    <h3><span data-l="en">Get club updates</span><span data-l="zh">訂閱社團消息</span></h3>
+    <p data-l="en" style="font-size:15px">Leave your Gmail to hear about meeting dates and events.</p>
+    <p data-l="zh" style="font-size:15px">留下 Gmail，收到聚會日期與活動消息。</p>
+    <a class="btn dark" id="newsBtn" href="#updates"><span data-l="en">Subscribe with Google</span><span data-l="zh">用 Google 訂閱</span></a>
+    <div class="msg" id="newsMsg" role="status"></div>
+   </div>
+  </div>
+</div></section>
+<section class="band" id="faq"><div class="wrap" style="max-width:820px">
+  <h2><span data-l="en">Frequently asked questions</span><span data-l="zh">常見問題</span></h2>
+  <div id="faqList"></div>
+  <div class="box" id="ask" style="margin-top:44px">
+    <h3><span data-l="en">Still have a question?</span><span data-l="zh">還有其他問題嗎？</span></h3>
+    <p data-l="en">Email us at <b data-email></b>. A Saypiens officer will reply as soon as possible. Pick the button that fits, so your email reaches the right person.</p>
+    <p data-l="zh">歡迎寄信到 <b data-email></b>，社團幹部會盡快回覆你。請選擇合適的按鈕，讓信件送到負責的人手上。</p>
+    <div class="route">
+      <a data-mail="general" href="#ask"><b><span data-l="en">General questions</span><span data-l="zh">一般問題</span></b><span data-l="en">Joining, meetings, fees, and anything else</span><span data-l="zh">報名、聚會、費用及其他問題</span></a>
+      <a data-mail="partner" href="#ask"><b><span data-l="en">Partnerships</span><span data-l="zh">合作洽詢</span></b><span data-l="en">Schools, venues, sponsors, and workshop invitations</span><span data-l="zh">學校、場地、贊助與工作坊邀請</span></a>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<!-- ======================= PARTNER ======================= -->
+<div class="view" id="v-partner">
+<style>
+.pcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px}
+.pcol{border:1px solid var(--line);border-radius:24px;padding:28px}
+.pcol h2{font-size:clamp(24px,3vw,30px)}
+.pcol ul{list-style:none;padding:0;margin:16px 0 0}
+.pcol li{padding:16px 0;border-top:1px solid var(--line)}
+.pcol li b{display:block;font-weight:600;font-size:17px}.pcol li>span{color:var(--soft);font-size:15px}
+.pcta{background:var(--navy);color:#fff;border-radius:24px;padding:32px;margin-top:24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.pcta h3{margin:0 0 4px}.pcta p{margin:0;color:#b9c1dc}
+.pcta .btn.dark{background:#fff;color:var(--navy)}.pcta .btn.light{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+@media(max-width:820px){.pcols{grid-template-columns:1fr}}
+</style>
+<section class="band" id="partner"><div class="wrap">
+  <h1 style="font-size:clamp(36px,5vw,56px)"><span data-l="en">Partner with us</span><span data-l="zh">與我們合作</span></h1>
+  <p class="lead" data-l="en">We're looking for schools, venues, organizations, and sponsors who share our mission. Here's what we can bring to your community, and how you can help us grow.</p>
+  <p class="lead" data-l="zh">我們正在尋找認同我們理念的學校、場地、機構與贊助單位。以下是我們能為社區帶來的，以及您可以如何協助我們成長。</p>
+  <div class="pcols">
+   <div class="pcol">
+    <h2><span data-l="en">What Saypiens offers the community</span><span data-l="zh">Saypiens 能為社區提供</span></h2>
+    <ul>
+     <li><b><span data-l="en">Speaking &amp; storytelling workshops</span><span data-l="zh">演講與說故事工作坊</span></b><span data-l="en">Bilingual, youth-led workshops for students at your school or event.</span><span data-l="zh">由青少年帶領的雙語工作坊，可到貴校或活動中舉辦。</span></li>
+     <li><b><span data-l="en">Teen MCs and speakers</span><span data-l="zh">青少年主持人與講者</span></b><span data-l="en">Members who can host or speak at local events.</span><span data-l="zh">成員可以擔任在地活動的主持人或講者。</span></li>
+     <li><b><span data-l="en">A student perspective</span><span data-l="zh">學生的觀點</span></b><span data-l="en">We can share how we started and run a teen-led club, for schools and youth groups.</span><span data-l="zh">為學校與青少年團體分享我們如何創立並經營一個由青少年主導的社團。</span></li>
+    </ul>
+   </div>
+   <div class="pcol">
+    <h2><span data-l="en">How organizations can support us</span><span data-l="zh">機構可以如何支持我們</span></h2>
+    <ul>
+     <li><b><span data-l="en">Host a meeting</span><span data-l="zh">提供聚會場地</span></b><span data-l="en">Offer a room for our monthly Sunday meeting.</span><span data-l="zh">為我們每月的週日聚會提供場地。</span></li>
+     <li><b><span data-l="en">Co-host an event</span><span data-l="zh">共同舉辦活動</span></b><span data-l="en">Work with us on a community event or speaking showcase.</span><span data-l="zh">與我們合辦社區活動或演講成果發表。</span></li>
+     <li><b><span data-l="en">Sponsor materials</span><span data-l="zh">贊助教材與場地</span></b><span data-l="en">Help cover materials and venue costs through a sponsorship or small grant.</span><span data-l="zh">透過贊助或小額補助，協助支付教材與場地費用。</span></li>
+     <li><b><span data-l="en">Join a feedback panel</span><span data-l="zh">擔任客座講評</span></b><span data-l="en">Give our speakers 20 minutes of guest feedback at a meeting.</span><span data-l="zh">在聚會中花 20 分鐘，給講者來自外部的回饋。</span></li>
+     <li><b><span data-l="en">Share with your students</span><span data-l="zh">向學生介紹我們</span></b><span data-l="en">Tell your school's students or clubs about Saypiens.</span><span data-l="zh">向貴校的學生或社團介紹 Saypiens。</span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="pcta">
+   <div><h3><span data-l="en">Let's work together</span><span data-l="zh">一起合作吧</span></h3><p data-l="en">Email us at <span data-email></span> and we'll reply within a week.</p><p data-l="zh">歡迎寄信到 <span data-email></span>，我們會在一週內回覆。</p></div>
+   <div class="row" style="margin:0">
+    <a class="btn dark" data-mail="partner" href="#partner"><span data-l="en">Request a collaboration</span><span data-l="zh">提出合作邀請</span></a>
+    <a class="btn light" id="briefBtn" href="#partner"><span data-l="en">1-page partnership brief (PDF · EN/繁中)</span><span data-l="zh">一頁式合作簡介（PDF · 中英）</span></a>
+   </div>
+  </div>
+  <div class="msg" id="briefMsg" role="status"></div>
+</div></section>
+</div>
+
+<!-- ======================= MEMBERS & ALUMNI ======================= -->
+<div class="view" id="v-members">
+<style>
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.tile{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--bg)}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--grey);display:grid;place-items:center;color:var(--acc)}
+.tile .ic svg{width:22px;height:22px}
+.tile h3{margin:6px 0 0}.tile p{margin:0;font-size:15px;color:var(--soft)}
+.tile ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--soft)}
+.tile .btn{margin-top:auto;align-self:flex-start}
+@media(max-width:820px){.hub{grid-template-columns:1fr}}
+</style>
+<section class="band" id="members"><div class="wrap">
+  <h1 style="font-size:clamp(36px,5vw,56px)"><span data-l="en">Member &amp; Alumni Hub</span><span data-l="zh">會員與校友專區</span></h1>
+  <p class="lead" data-l="en">Everything members need each month, kept in tools officers can update without touching the website. Files open in Google Drive, so only people the club has shared them with can see them.</p>
+  <p class="lead" data-l="zh">成員每個月需要的資料都在這裡。檔案放在幹部不用改網站就能更新的工具裡，並透過 Google 雲端硬碟開啟，只有社團分享過的人才看得到。</p>
+  <div class="hub" id="hub"></div>
+</div></section>
+</div>
+</main>
+
+<style>
+footer{background:var(--navy);padding:56px max(5vw,16px) 28px;font-size:14px;color:#b9c1dc}
+.fcols{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px;max-width:1160px;margin:0 auto}
+footer .logo{font-size:26px}footer .logo img{width:40px;height:40px}
+footer h4{color:#fff;margin:0 0 10px;font-size:14px;font-weight:600}
+footer a{display:block;color:#b9c1dc;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+footer .soclist{display:flex;gap:4px;margin-top:4px}
+.copy{max-width:1160px;margin:36px auto 0;padding-top:18px;border-top:1px solid #2c3858;font-size:13px}
+@media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+</style>
+<footer id="contact">
+ <div class="fcols">
+  <div>
+   <a class="logo" href="#home"><img src="images/logo.png" alt="" width="40" height="40"><span>saypiens</span></a>
+   <p><span data-l="en">Young minds. Peer-led.<br>A monthly teen speech club in Taiwan.</span><span data-l="zh">年輕思維・同儕共學。<br>台灣每月聚會的青少年演講社團。</span></p>
+   <div class="soclist" data-soc></div>
+   <button class="mode" type="button" data-mode><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><span data-l="en">Light / dark</span><span data-l="zh">淺色／深色</span></button>
+  </div>
+  <div><h4><span data-l="en">Club</span><span data-l="zh">社團</span></h4>
+   <a href="#about"><span data-l="en">About</span><span data-l="zh">關於我們</span></a>
+   <a href="#meetings"><span data-l="en">Meetings</span><span data-l="zh">聚會</span></a>
+   <a href="#events"><span data-l="en">Events</span><span data-l="zh">活動</span></a>
+   <a href="#members"><span data-l="en">Member &amp; Alumni Hub</span><span data-l="zh">會員與校友專區</span></a>
+  </div>
+  <div><h4><span data-l="en">Get involved</span><span data-l="zh">參與</span></h4>
+   <a href="#join"><span data-l="en">Join</span><span data-l="zh">加入</span></a>
+   <a href="#faq"><span data-l="en">FAQ</span><span data-l="zh">常見問題</span></a>
+   <a href="#partner"><span data-l="en">Partner with us</span><span data-l="zh">與我們合作</span></a>
+  </div>
+  <div><h4><span data-l="en">Contact</span><span data-l="zh">聯絡</span></h4>
+   <a data-mail="general" href="#contact"><span data-l="en">General questions</span><span data-l="zh">一般問題</span></a>
+   <a data-mail="partner" href="#contact"><span data-l="en">Partnerships</span><span data-l="zh">合作洽詢</span></a>
+   <span data-email style="display:block;padding:4px 0;overflow-wrap:anywhere"></span>
+  </div>
+ </div>
+ <div class="copy">© 2027 Saypiens Speech Club · Taiwan</div>
+</footer>
+
+<script>
+{
+/* =====================================================================
+   CONFIG — every link and the club email live here.
+   Leave a link as '' until it exists: its button shows "coming soon".
+   ===================================================================== */
+const CONFIG={
+ EMAIL:'SaypiensClub@gmail.com',     // once the custom domain email works, change to 'hello@saypiens.org'
+ INSTAGRAM:'https://www.instagram.com/saypiensclub/',
+ FACEBOOK:'https://www.facebook.com/profile.php?id=61597209030233',
+ SIGNUP_FORM:'',      // Google Form: sign-up
+ UPDATES_FORM:'',     // Google Form: club updates
+ PARTNER_BRIEF:'',    // 1-page partnership brief PDF
+ CALENDAR:'',         // Google Calendar or Luma page
+ RESOURCES:'',        // Google Drive / Notion folder: role packets, speech sheets, meeting tools
+ ROLE_SHEET:'',       // Google Sheet: monthly role sign-up
+ ALUMNI_FORM:''       // optional Google Form for alumni and mentors (otherwise they email us)
+};
+const SUBJECT={general:'[Question] ',partner:'[Partner] Collaboration request',alumni:'[Alumni] I would like to stay involved'};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=(en,zh)=>`<span data-l="en">${en}</span><span data-l="zh">${zh}</span>`;
+const gmail=k=>`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.EMAIL)}&su=${encodeURIComponent(SUBJECT[k]||'')}`;
+$$('[data-email]').forEach(e=>e.textContent=CONFIG.EMAIL);
+$$('[data-mail]').forEach(a=>{a.href=gmail(a.dataset.mail);a.target='_blank';a.rel='noopener'});
+const soc=`<a class="soc" href="${CONFIG.INSTAGRAM}" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram.png" alt="" width="20" height="20"><span>IG</span></a><a class="soc" href="${CONFIG.FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook.png" alt="" width="20" height="20"><span>FB</span></a>`;
+$$('[data-soc]').forEach(d=>d.innerHTML=soc);
+$$('.soc img').forEach(im=>{const ok=()=>im.closest('.soc').classList.add('has-icon');if(im.complete&&im.naturalWidth)ok();else im.addEventListener('load',ok)});
+
+/* ---------- language ---------- */
+const root=document.documentElement;
+function setLang(l){root.dataset.lang=l;root.lang=l==='zh'?'zh-Hant':'en';$$('[data-setlang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setlang===l));try{localStorage.setItem('sp-lang',l)}catch(e){}setTitle()}
+$$('[data-setlang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setlang)));
+
+/* ---------- views ---------- */
+const VIEWS=[
+ ['home','Home','首頁'],['about','About','關於我們'],['events','Events & Join','活動與報名'],['partner','Partner with us','與我們合作'],['members','Members & Alumni','會員與校友']
+];
+const navHTML=VIEWS.map(v=>`<a href="#${v[0]}" data-view="${v[0]}">${T(v[1].replace('&','&amp;'),v[2])}</a>`).join('');
+$('#links').innerHTML=navHTML;$('#drawerLinks').innerHTML=navHTML;
+function viewOf(id){if(!id)return'home';if($('#v-'+id))return id;const el=document.getElementById(id);const v=el&&el.closest('.view');return v?v.id.slice(2):(id==='contact'?null:'home')}
+let current='home';
+function setTitle(){const v=VIEWS.find(x=>x[0]===current)||VIEWS[0];const zh=root.dataset.lang==='zh';document.title=current==='home'?(zh?'Saypiens 青少年演講社':'Saypiens Speech Club'):`${zh?v[2]:v[1]} · Saypiens`}
+function route(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ const v=viewOf(id);
+ if(v){current=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('[data-view]').forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+ setTitle();closeDrawer();
+ const el=id&&!$('#v-'+id)&&document.getElementById(id);
+ if(el)requestAnimationFrame(()=>el.scrollIntoView());else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- drawer ---------- */
+const drawer=$('#drawer'),mbtn=$('#menuBtn');
+function closeDrawer(){drawer.classList.remove('open');mbtn.setAttribute('aria-expanded','false')}
+mbtn.addEventListener('click',()=>{const o=drawer.classList.toggle('open');mbtn.setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+/* ---------- dark mode ---------- */
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const d=root.dataset.mode!=='dark';if(d)root.dataset.mode='dark';else delete root.dataset.mode;try{localStorage.setItem('sp-mode',d?'dark':'light')}catch(e){}}));
+
+/* ---------- photo placeholders ----------
+   To show a real photo: upload it into the images folder, then add
+   data-src="images/your-photo.jpg" to that box's <div class="ph" ...> tag. */
+const cam='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>';
+function drawPh(){$$('.ph').forEach(p=>{
+ if(p.dataset.src){p.classList.add('has-img');p.innerHTML='';const im=new Image();im.src=p.dataset.src;im.alt=p.dataset.en||'';im.loading='lazy';p.append(im);return}
+ p.innerHTML=`<div>${cam}<b>${T('PHOTO','照片')}</b><span>${T(p.dataset.en||'',p.dataset.zh||'')}</span></div>`})}
+
+/* ---------- meeting roles ---------- */
+const roles=[
+ ['MC','主持人','Hosts the meeting, introduces each speaker, and keeps the energy up.','主持整場會議、介紹講者、帶動氣氛。'],
+ ['Wordmaster','字詞大師','Presents the Word of the Day and counts filler words like “um” and “ah.”','介紹「每日一字」，並統計「嗯」「啊」等贅字。'],
+ ['Timekeeper','計時員','Times every speech and signals when speakers should wrap up.','為每段演講計時，提醒講者時間。'],
+ ['Speakers','講者','Deliver prepared speeches and tell their stories.','發表事先準備的演講。'],
+ ['Evaluators','講評員','Give each speaker specific, encouraging feedback.','給講者具體又鼓勵的回饋。'],
+ ['General Evaluator','總講評','Reviews the whole meeting and the evaluators, and suggests how to improve.','評估整場會議與講評表現，提出改進建議。']
+];
+$('#roleList').innerHTML=roles.map(r=>`<div class="role"><h3>${T(r[0],r[1])}</h3><p>${T(r[2],r[3])}</p></div>`).join('');
+
+/* ---------- impact numbers: update after each meeting; leave null until there is a real number ---------- */
+const IMPACT=[['Schools represented','參與學校數',null],['Meetings held','聚會次數',null],['Speeches delivered','演講次數',null]];
+$('#stats').innerHTML=IMPACT.map(s=>`<div class="stat"><b>${s[2]??'—'}</b><span>${T(s[0],s[1])}</span></div>`).join('');
+
+/* ---------- events: copy a line to add one. type "up" = upcoming, "past" = recap. Newest first. ---------- */
+const events=[
+ {type:'up',day:'10',mon:'JAN',date:['Sun, Jan 10, 2027 · 1:30–3:30 PM','2027 年 1 月 10 日（日）· 下午 1:30–3:30'],title:['Kickoff Meeting','第一次聚會'],
+  text:['Our very first meeting! Join us on Sunday, January 10, from 1:30 to 3:30 PM. Location will be announced soon.','我們的第一次聚會！1 月 10 日（星期日）下午 1:30–3:30，地點即將公布。'],photo:['Kickoff meeting highlight','第一次聚會精彩畫面']}
+];
+let f='all';
+function drawEv(){
+ const list=events.filter(e=>f==='all'||e.type===f);
+ let html=list.map(e=>`<article class="evc"><div class="ph" data-en="${e.photo[0]}" data-zh="${e.photo[1]}"></div><div class="bd"><div class="meta">${T(e.date[0],e.date[1])}<i>${e.type==='up'?T('Upcoming','即將舉行'):T('Recap','回顧')}</i></div><h3>${T(e.title[0],e.title[1])}</h3><p>${T(e.text[0],e.text[1])}</p></div></article>`).join('');
+ if(f!=='up'&&!events.some(e=>e.type==='past'))html+=`<div class="empty"><div>${T('Meeting recaps and photos will appear here after our first meeting.','第一次聚會後，活動回顧與照片會放在這裡。')}</div></div>`;
+ $('#evList').innerHTML=html;drawPh();
+}
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;$$('#filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawEv()});
+drawEv();
+const nx=events.find(e=>e.type==='up');
+$('#nextCard').innerHTML=nx?`<div class="next"><div class="cal"><small>${nx.mon}</small><b>${nx.day}</b></div><div><h3>${T(nx.title[0],nx.title[1])}</h3><p>${T(nx.date[0],nx.date[1])}</p><p>${T('Location to be announced','地點即將公布')}</p></div><a class="btn dark" href="#events">${T('See details','查看詳情')}</a></div>`:`<p class="lead">${T('The next meeting date will be posted soon.','下一次聚會日期即將公布。')}</p>`;
+
+/* ---------- FAQ ---------- */
+const faq=[
+ ['Who can join?','誰可以加入？','Teens aged 12–18 from any school in Taiwan who are fluent in both Mandarin and English.','12–18 歲、任何學校、能流利使用中文與英文的青少年都可以加入。'],
+ ['When and where do you meet?','什麼時候、在哪裡聚會？','Once a month on Sunday, 1:30–3:00 pm. The location and exact dates will be announced soon.','每月一次，週日下午 1:30–3:00。地點與確切日期即將公布。'],
+ ['Is there a fee?','需要付費嗎？','Details will be announced before the first meeting.','相關資訊將在第一次聚會前公布。'],
+ ['Is the club run by adults?','社團是由大人帶領的嗎？','No. Saypiens is completely teen-run: students lead the meetings and manage the club.','不是。Saypiens 完全由青少年經營，會議主持與社團管理都由學生負責。'],
+ ['How do I sign up?','要怎麼報名？','Fill out the sign-up form on this site with your Gmail account. After that, we\'ll invite you to a short, friendly interview.','使用本網站的報名表，以 Gmail 帳號報名。之後我們會邀請你參加一個簡短、輕鬆的面談。']
+];
+$('#faqList').innerHTML=faq.map(q=>`<details><summary>${T(q[0],q[1])}</summary><p>${T(q[2],q[3])}</p></details>`).join('');
+
+/* ---------- Member & Alumni Hub ---------- */
+const ic={cal:'<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+ folder:'<path d="M3 6h6l2 2h10v11H3z" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+ sheet:'<path d="M4 4h16v16H4zM4 9h16M4 14h16M10 4v16" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+ grad:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5" stroke="currentColor" stroke-width="1.8" fill="none"/>'};
+const hub=[
+ {ic:'cal',url:CONFIG.CALENDAR,t:['Meeting calendar','聚會行事曆'],d:['Dates, times, and locations for every meeting.','每次聚會的日期、時間與地點。'],b:['Open calendar','開啟行事曆']},
+ {ic:'sheet',url:CONFIG.ROLE_SHEET,t:['Role sign-up sheet','角色分配表'],d:['Check or claim your role for this month\'s meeting.','查看或登記這個月聚會的角色。'],b:['Open sheet','開啟試算表']},
+ {ic:'folder',url:CONFIG.RESOURCES,t:['Role packets, speech sheets & meeting tools','角色包、演講表單與會議工具'],d:['One shared folder with everything you need to prepare:','準備聚會需要的資料都在同一個共用資料夾：'],
+  list:[['Role packets for every meeting role','每個會議角色的角色包'],['Prepared speech outline, impromptu prompts, reflection sheet','備稿演講大綱、即席演講題目、演講反思表'],['Meeting agenda, evaluation form, ah-counter tally sheet','會議議程範本、講評表、贅字統計表']],b:['Open folder','開啟資料夾']},
+ {ic:'grad',url:CONFIG.ALUMNI_FORM||gmail('alumni'),always:true,t:['Alumni & mentors','校友與導師'],d:['Graduating? Stay involved as a guest evaluator, or mentor newer members.','即將畢業了嗎？歡迎以客座講評或導師的身分繼續參與，帶領新成員。'],b:['Stay involved','繼續參與']}
+];
+$('#hub').innerHTML=hub.map(h=>{const has=!!h.url;return`<div class="tile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[h.ic]}</svg></div><h3>${T(h.t[0],h.t[1])}</h3><p>${T(h.d[0],h.d[1])}</p>${h.list?`<ul>${h.list.map(x=>`<li>${T(x[0],x[1])}</li>`).join('')}</ul>`:''}${has?`<a class="btn dark" href="${h.url}" target="_blank" rel="noopener">${T(h.b[0]+' ↗',h.b[1]+' ↗')}</a>`:`<span class="btn light" aria-disabled="true">${T('Link coming soon','連結即將提供')}</span>`}</div>`}).join('');
+
+/* ---------- buttons whose links aren't ready yet ---------- */
+function wire(id,url,msgId,en,zh){const b=$('#'+id);if(url){b.href=url;b.target='_blank';b.rel='noopener'}else{b.setAttribute('aria-disabled','true');b.addEventListener('click',e=>{e.preventDefault();$('#'+msgId).innerHTML=T(en,zh)})}}
+wire('signupBtn',CONFIG.SIGNUP_FORM,'signupMsg','The sign-up form will open here once it is ready.','報名表準備好後，就能從這裡開啟。');
+wire('newsBtn',CONFIG.UPDATES_FORM,'newsMsg','The updates form will open here once it is ready.','訂閱表單準備好後，就能從這裡開啟。');
+wire('briefBtn',CONFIG.PARTNER_BRIEF,'briefMsg','Our partnership brief is coming soon. Email us in the meantime.','合作簡介即將提供，歡迎先寫信給我們。');
+
+setLang(root.dataset.lang==='zh'?'zh':'en');
+route();
+}
+</script>
+</body>
+</html>
