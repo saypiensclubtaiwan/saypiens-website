@@ -283,7 +283,8 @@ details p{margin:0 0 20px}
     <p data-l="zh">歡迎任何學校、12–18 歲、英文流利，並想更有自信地開口說話的青少年加入。有公開演講經驗更好，但不是必要條件；如果還沒有經驗，只要告訴我們你為什麼想加入就可以了。</p>
     <ol class="steps">
       <li><span data-l="en">Sign up with your Gmail</span><span data-l="zh">用 Gmail 填寫報名表</span></li>
-      <li><span data-l="en">Get a welcome message</span><span data-l="zh">收到歡迎訊息與聚會資訊</span></li>
+      <li><span data-l="en">Check your Gmail for an interview invitation</span><span data-l="zh">留意 Gmail，我們會寄送面談邀請</span></li>
+      <li><span data-l="en">Have a short, friendly interview</span><span data-l="zh">參加簡短、輕鬆的面談</span></li>
       <li><span data-l="en">Come to your first meeting</span><span data-l="zh">參加第一次聚會</span></li>
     </ol>
     <a class="btn dark" id="signupBtn" href="#join"><span data-l="en">Sign-up form</span><span data-l="zh">報名表</span></a>
@@ -531,7 +532,7 @@ const faq=[
  ['When and where do you meet?','什麼時候、在哪裡聚會？','Once a month on Sunday, 1:30–3:00 pm. The location and exact dates will be announced soon.','每月一次，週日下午 1:30–3:00。地點與確切日期即將公布。'],
  ['Is there a fee?','需要付費嗎？','Details will be announced before the first meeting.','相關資訊將在第一次聚會前公布。'],
  ['Is the club run by adults?','社團是由大人帶領的嗎？','No. Saypiens is completely teen-run: students lead the meetings and manage the club.','不是。Saypiens 完全由青少年經營，會議主持與社團管理都由學生負責。'],
- ['How do I sign up?','要怎麼報名？','Fill out the sign-up form on this site with your Gmail account. After that, we\'ll invite you to a short, friendly interview.','使用本網站的報名表，以 Gmail 帳號報名。之後我們會邀請你參加一個簡短、輕鬆的面談。']
+ ['How do I sign up?','要怎麼報名？','Fill out the sign-up form on this site with your Gmail account. After that, check your Gmail — we\'ll email you an invitation to a short, friendly interview.','使用本網站的報名表，以 Gmail 帳號報名。之後請留意你的 Gmail，我們會寄信邀請你參加一個簡短、輕鬆的面談。']
 ];
 $('#faqList').innerHTML=faq.map(q=>`<details><summary>${T(q[0],q[1])}</summary><p>${T(q[2],q[3])}</p></details>`).join('');
 
